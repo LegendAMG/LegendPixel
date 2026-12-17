@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>Miroir</title>
+<style>html,body{margin:0;height:100%;background:#17171b;overflow:hidden;color:#aaa;font:14px system-ui;display:grid;place-items:center}video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}</style>
+<p id="m">Caméra...</p>
+<script>navigator.mediaDevices.getUserMedia({video:{width:1280},audio:false}).then(s=>{const v=document.createElement('video');v.srcObject=s;v.autoplay=true;v.muted=true;document.body.replaceChildren(v)}).catch(()=>m.textContent='Aucune caméra disponible.')</script>

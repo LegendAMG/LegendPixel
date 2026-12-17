@@ -1,0 +1,13 @@
+{
+  "name": "Sakura",
+  "bg": "#FFFFEDF2",
+  "bg2": "#FFFFD6E2",
+  "fg": "#FF4B2433",
+  "fg2": "#B04B2433",
+  "tile": "#59FFFFFF",
+  "hover": "#80FFFFFF",
+  "line": "#264B2433",
+  "accent": "#FFE0527F",
+  "menu": "#FFFFF2F6",
+  "effect": "petales"
+}

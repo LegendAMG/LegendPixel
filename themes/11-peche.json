@@ -1,0 +1,12 @@
+{
+  "name": "Pêche",
+  "bg": "#FFFFE3D1",
+  "bg2": "#FFFFCDB5",
+  "fg": "#FF4A2A1C",
+  "fg2": "#B04A2A1C",
+  "tile": "#40FFFFFF",
+  "hover": "#70FFFFFF",
+  "line": "#264A2A1C",
+  "accent": "#FFE4683A",
+  "menu": "#FFFFEBDF"
+}

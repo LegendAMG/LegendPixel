@@ -1,0 +1,13 @@
+{
+  "name": "Verre bonbon",
+  "bg": "#80A04C8C",
+  "glass": true,
+  "tile": "#2EFFFFFF",
+  "hover": "#40FFFFFF",
+  "line": "#40FFFFFF",
+  "fg2": "#DDFFFFFF",
+  "accent": "#FFFFD1EC",
+  "menu": "#FF5E2F55",
+  "effect": "etincelles",
+  "refraction": 1.4
+}

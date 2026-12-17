@@ -1,0 +1,9 @@
+{
+  "name": "Chrome noir",
+  "bg": "#FF0B0C10",
+  "bg2": "#FF343842",
+  "accent": "#FFDDE3EE",
+  "tile": "#1AFFFFFF",
+  "menu": "#FF17191E",
+  "effect": "chrome"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Chrome",
+  "bg": "#FFC9CDD6",
+  "bg2": "#FFF6F8FB",
+  "fg": "#FF14161B",
+  "fg2": "#C014161B",
+  "tile": "#59FFFFFF",
+  "hover": "#80FFFFFF",
+  "line": "#33000000",
+  "accent": "#FF23252B",
+  "menu": "#FFE6E9EE",
+  "effect": "chrome"
+}

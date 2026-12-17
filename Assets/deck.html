@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>LegendPixel Deck</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0c14">
+<style>
+:root{--bg:#0e0c14;--t:#1d1928;--a:#ffb53a;--d:#9a93ad}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:#fff;font:15px system-ui;user-select:none;-webkit-user-select:none}
+body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) 12px calc(10px + env(safe-area-inset-bottom))}
+button{border:0;background:var(--t);color:#fff;border-radius:16px;font:600 15px system-ui;min-height:54px;padding:8px}
+button:active{background:#39324e}.on{background:var(--a);color:#111}
+nav{display:flex;gap:6px;padding:12px 0}nav button{flex:1;min-height:42px;font-size:13px}
+main{flex:1;min-height:0}section{display:none;height:100%;flex-direction:column;gap:10px}section.s{display:flex}
+#pad{flex:1;background:var(--t);border-radius:24px;touch-action:none;display:grid;place-items:center;color:var(--d);text-align:center;padding:20px}
+.r{display:flex;gap:8px}.r>*{flex:1}.g{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+#apps{grid-template-columns:repeat(4,1fr);overflow:auto;align-content:start}#apps button{font-size:11px;font-weight:500;overflow:hidden;min-height:88px}#apps img{width:40px;display:block;margin:0 auto 6px}
+#cov{width:min(62vw,36vh);aspect-ratio:1;border-radius:24px;margin:6px auto;background:var(--t) center/cover}
+h2{margin:4px 0 0;font-size:20px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}p{margin:0;color:var(--d);text-align:center}
+input[type=range]{width:100%;accent-color:var(--a);height:34px}input[type=text]{width:100%;border:0;border-radius:16px;background:var(--t);color:#fff;font-size:16px;padding:15px}
+#msg{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;text-align:center;padding:40px;font-size:18px}
+#m{overflow:hidden auto}#yes,#no{display:none;flex-direction:column;gap:10px}#no{text-align:center;margin:auto 0;gap:16px}#no .g{grid-template-columns:repeat(2,1fr)}.nt{font-size:64px;color:var(--a)}.v{display:flex;align-items:center;gap:12px}.v span{width:84px;color:var(--d);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.v input{flex:1}
+.big button{min-height:22vh;font-size:22px}
+</style></head><body>
+<nav><button data-s="p" class="on">Pavé</button><button data-s="m">Musique</button><button data-s="ap">Applis</button><button data-s="j">Jeu</button><button data-s="sl">Diapos</button><button data-s="f">Film</button></nav>
+<main>
+<section id="p" class="s"><div id="pad">Glisse pour bouger · tape pour cliquer<br>Deux doigts : défiler ou clic droit</div><input id="tx" type="text" placeholder="Écrire sur le PC" autocomplete="off" autocapitalize="off"><div class="r"><button data-k="esc">Échap</button><button data-k="tab">Tab</button><button data-k="back">⌫</button><button data-k="enter">↵</button></div></section>
+<section id="m"><div id="no"><div class="nt">♪</div><h2>Aucune musique sur le PC</h2><p>Lance un titre sur le PC : il s’affichera ici. Si une appli de musique est déjà ouverte, appuie sur Lecture.</p><div id="pls" class="g"></div><button data-do="play" class="on">▶ Lecture</button></div><div id="yes"><div id="cov"></div><h2 id="ti"></h2><p id="ar"></p><input id="pos" type="range" min="0" max="100" value="0"><div class="r"><button data-do="prev">⏮</button><button data-do="play" class="on" id="pl">▶</button><button data-do="next">⏭</button></div><div id="mvr" class="v"><span id="mvn">Musique</span><input id="mv" type="range" min="0" max="100"></div></div><div class="v"><span>PC entier</span><input id="vol" type="range" min="0" max="100"></div><div class="r"><button data-do="mute" id="mu">Son</button><button data-do="mic" id="mi">Micro</button></div></section>
+<section id="ap"><div id="apps" class="g"><p style="grid-column:1/-1">Épingle des applis dans le lanceur de LegendPixel pour les voir ici.</p></div><div class="r"><button data-do="shot">Capture</button><button data-do="rec">Filmer</button><button data-k="desktop">Bureau</button><button data-k="alttab">Alt+Tab</button></div></section>
+<section id="j"><div class="g" style="flex:1"><button data-k="e">E</button><button data-k="w">W / ↑</button><button data-k="r">R</button><button data-k="a">A</button><button data-k="space">Espace</button><button data-k="d">D</button><button data-k="esc">Échap</button><button data-k="s">S</button><button data-k="tab">Tab</button></div></section>
+<section id="sl"><div class="r big" style="flex:1"><button data-k="left">◀</button><button data-k="right" class="on">▶</button></div><div class="r"><button data-k="f5">Lancer</button><button data-k="b">Écran noir</button><button data-k="esc">Quitter</button></div></section>
+<section id="f"><div class="r big" style="flex:1"><button data-k="left">−5 s</button><button data-k="space" class="on">⏯</button><button data-k="right">+5 s</button></div><div class="r"><button data-k="f">Plein écran</button><button data-do="mute">Son</button><button data-k="esc">Échap</button></div></section>
+</main><div id="msg">Connexion au PC...</div>
+<script>
+const $=i=>document.getElementById(i);let ws,tok=localStorage.lp,wait=600,pos=0;
+const send=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))},say=t=>{$('msg').textContent=t;$('msg').style.display=t?'grid':'none'};
+function go(){
+  ws=new WebSocket(`ws://${location.host}/deck/ws`);const code=location.hash.slice(1);
+  ws.onopen=()=>{if(tok)send({token:tok,pair:code,name:nm()});else{say('Accepte ce téléphone sur l’écran du PC.');send({pair:code,name:nm()})}};
+  ws.onmessage=e=>{const m=JSON.parse(e.data);
+    if(m.denied){localStorage.removeItem('lp');tok=null;ws.onclose=null;say('Scanne à nouveau le code affiché dans l’onglet Téléphone de LegendPixel.');return}
+    if(m.token){tok=localStorage.lp=m.token;history.replaceState(0,'',location.pathname);return}
+    wait=600;say('');
+    if(m.apps){if(m.apps.length){$('apps').textContent='';m.apps.forEach((a,i)=>{const b=document.createElement('button');if(a.i){const g=new Image;g.src=a.i;b.append(g)}b.append(a.n);b.onclick=()=>send({t:'a',i});$('apps').append(b)})}return}
+    if(m.players){$('pls').textContent='';m.players.forEach((n,i)=>{const b=document.createElement('button');b.textContent='Ouvrir '+n;b.onclick=()=>send({t:'open',i});$('pls').append(b)});return}
+    $('yes').style.display=m.has?'flex':'none';$('no').style.display=m.has?'none':'flex';$('mvr').style.display=m.mvol<0?'none':'flex';$('mvn').textContent=m.app||'Musique';if(m.mvol>=0&&!mvb)$('mv').value=m.mvol;
+    $('ti').textContent=m.title||'Sans titre';$('ar').textContent=m.artist||'';$('pl').textContent=m.play?'⏸':'▶';
+    if(m.cover!=null)$('cov').style.backgroundImage=m.cover?`url(${m.cover})`:'none';
+    if(!vb)$('vol').value=m.vol;if(!pos){$('pos').max=m.len||100;$('pos').value=m.pos}
+    $('mu').className=m.mute?'on':'';$('mu').textContent=m.mute?'Son coupé':'Couper le son';$('mi').className=m.mic?'on':'';$('mi').textContent=m.mic?'Micro coupé':'Couper le micro'};
+  ws.onclose=()=>{say('Reconnexion...');setTimeout(go,wait=Math.min(8000,wait*1.6))};
+}
+const nm=()=>/iPhone/.test(navigator.userAgent)?'iPhone':/iPad/.test(navigator.userAgent)?'iPad':/Android/.test(navigator.userAgent)?'Android':'Téléphone';
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove(x.tagName==='SECTION'?'s':'on'));b.classList.add('on');$(b.dataset.s).classList.add('s')});
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>send({t:'k',v:b.dataset.k}));
+document.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>send({t:'do',v:b.dataset.do}));
+let vb=0,mvb=0,vt,mt;$('vol').oninput=e=>{vb=1;clearTimeout(vt);vt=setTimeout(()=>vb=0,1500);send({t:'v',v:+e.target.value})};$('mv').oninput=e=>{mvb=1;clearTimeout(mt);mt=setTimeout(()=>mvb=0,1500);send({t:'mv',v:+e.target.value})};
+$('pos').oninput=()=>pos=1;$('pos').onchange=e=>{send({t:'q',v:+e.target.value});pos=0};
+$('tx').onkeydown=e=>{if(e.key==='Enter'){send({t:'x',v:$('tx').value});$('tx').value=''}};
+// pavé tactile : un envoi par image au maximum
+const pad=$('pad');let T=new Map,mv=0,n=0,dx=0,dy=0,sy=0,t0=0,last=0,drag=false,raf=0;
+const flush=()=>{raf=0;if(Math.abs(dx)>=1||Math.abs(dy)>=1){const x=Math.trunc(dx),y=Math.trunc(dy);send({t:'m',x,y});dx-=x;dy-=y}if(Math.abs(sy)>=1){send({t:'s',y:Math.trunc(sy)});sy-=Math.trunc(sy)}};
+pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);T.set(e.pointerId,[e.clientX,e.clientY]);if(T.size===1){mv=0;n=1;t0=Date.now();if(t0-last<260){drag=true;send({t:'d',v:1})}}else n=Math.max(n,T.size)};
+pad.onpointermove=e=>{const p=T.get(e.pointerId);if(!p)return;const x=e.clientX-p[0],y=e.clientY-p[1];T.set(e.pointerId,[e.clientX,e.clientY]);mv+=Math.hypot(x,y);const k=1.3+Math.min(2,Math.hypot(x,y)/9);if(T.size===1){dx+=x*k;dy+=y*k}else sy+=y*3;if(!raf)raf=requestAnimationFrame(flush)};
+pad.onpointerup=pad.onpointercancel=e=>{T.delete(e.pointerId);if(T.size)return;if(drag){drag=false;send({t:'d',v:0})}else if(mv<8&&Date.now()-t0<300){send({t:'c',b:n>1?1:0});last=n>1?0:Date.now()}};
+go();
+</script></body></html>

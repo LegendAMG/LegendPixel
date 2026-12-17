@@ -1,0 +1,11 @@
+{
+  "name": "Blanc pur",
+  "bg": "#FFFFFFFF",
+  "fg": "#FF15161A",
+  "fg2": "#A015161A",
+  "tile": "#0D000000",
+  "hover": "#1A000000",
+  "line": "#18000000",
+  "accent": "#FF2F6BFF",
+  "menu": "#FFFFFFFF"
+}

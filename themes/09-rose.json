@@ -1,0 +1,10 @@
+{
+  "name": "Rosé",
+  "bg": "#FF4A2433",
+  "bg2": "#FF6B3349",
+  "accent": "#FFFFA8C5",
+  "fg2": "#C8FFE6EF",
+  "menu": "#FF4A2433",
+  "effect": "coeurs",
+  "progress": "coeurs"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Verre liquide",
+  "bg": "#59101116",
+  "glass": true,
+  "tile": "#22FFFFFF",
+  "hover": "#38FFFFFF",
+  "line": "#33FFFFFF",
+  "fg2": "#CCFFFFFF",
+  "accent": "#FFFFFFFF",
+  "menu": "#FF202228",
+  "refraction": 1.0
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Noir pur (OLED)",
+  "bg": "#FF000000",
+  "tile": "#10FFFFFF",
+  "accent": "#FFFFFFFF",
+  "menu": "#FF0A0A0A"
+}

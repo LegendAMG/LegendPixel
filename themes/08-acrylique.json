@@ -1,0 +1,9 @@
+{
+  "name": "Acrylique",
+  "bg": "#B81C1E24",
+  "glass": true,
+  "tile": "#1AFFFFFF",
+  "accent": "#FF7CC4FF",
+  "menu": "#FF24262C",
+  "refraction": 0.0
+}
