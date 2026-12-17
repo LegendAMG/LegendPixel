@@ -11,6 +11,9 @@ public abstract class Module
     public abstract string Icon { get; }            // code Segoe Fluent Icons
     public virtual int Order => 100;                // position dans la barre d'onglets
     public virtual Size Size => new(700, 300);      // taille de la carte ouverte
+    /// <summary>La taille utilisée à l'écran : la même pour tous les onglets, sauf si l'utilisateur préfère que chacun ait la sienne.</summary>
+    public static readonly Size Common = new(700, 310);
+    public Size Shown => Settings.Now.SameSize ? Common : Size;
     public virtual void Start() { }                 // au lancement de l'application
     public virtual void Stop() { }                  // à la fermeture
     public virtual bool HasSmall => true;          // faux = rien d'utile à montrer dans l'île fermée

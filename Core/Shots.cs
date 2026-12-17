@@ -163,6 +163,14 @@ public static class Shots
             }
             App.Me.Shutdown(); return;
         }
+        if (Path.GetFileName(d) == "onglets")
+        {
+            await Task.Delay(2500); var isl = App.Main; Log.Write($"premier lancement {Settings.First}, langue {Settings.Now.Lang}, onglets : {string.Join(", ", Module.Visible().Select(x => x.Id))}"); await Pic("00-ferme", isl.Body, 14, 100);
+            Log.Write($"enregistrement vidéo : moteur chargé, {ScreenRecorderLib.Recorder.GetDisplays().Count} écran(s)"); App.Say(App.Hello()); await Task.Delay(900); await Pic("01-accueil", isl.Body, 14, 100); App.EndToast("hello"); await Task.Delay(700); isl.PinnedOpen = true; var sizes = new HashSet<string>(); int nb = 10;
+            if (Settings.First) { isl.Open("controls"); await Task.Delay(900); await Pic("02-depart", isl.Body, 14, 300); } Settings.Now.HiddenTabs.Clear();
+            foreach (var mo in Module.Visible().ToList()) { isl.Open(mo.Id); await Task.Delay(1100); isl.JumpToEnd(); sizes.Add($"{isl.OpenView.Width}x{isl.OpenView.Height}"); await Pic(nb++ + "-" + mo.Id, isl.Body, 14, 300); } Settings.Now.Lyrics = true; isl.Open("music"); await Task.Delay(2500); await Pic("90-paroles", isl.Body, 14, 300);
+            Log.Write("tailles : " + string.Join(", ", sizes)); App.Me.Shutdown(); return;
+        }
         if (Path.GetFileName(d) == "mode") { await Mode(d); App.Me.Shutdown(); return; }
         if (Path.GetFileName(d) == "glisse")
         {

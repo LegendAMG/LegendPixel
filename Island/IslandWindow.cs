@@ -201,7 +201,7 @@ public class IslandWindow : Window
         State = Mode.Open; Tab = m.Id; current = m; S.LastTab = m.Id; Settings.Touch(false); body.Opacity = 1;
         if (first) { BuildFrame(); outside = 0; closeTimer.Start(); Raise(); }
         restView.Visibility = Visibility.Collapsed; openView.Visibility = Visibility.Visible;
-        var size = new Size(m.Size.Width, m.Size.Height + 54); double k = S.OpenScale;
+        var size = new Size(m.Shown.Width, m.Shown.Height + 54); double k = S.OpenScale;
         // le contenu garde sa taille finale pendant l'animation : seule la forme bouge, donc aucun recalcul de mise en page
         openView.Width = size.Width; openView.Height = size.Height; openView.LayoutTransform = k == 1 ? null : new ScaleTransform(k, k);
         FrameworkElement v; try { v = m.Build(); } catch (Exception e) { Log.Write($"Onglet {m.Id} : {e}"); v = Ui.Empty("", T("Cet onglet a rencontré un problème. Détails dans log.txt.")); }
@@ -213,7 +213,7 @@ public class IslandWindow : Window
     {
         if (H == IntPtr.Zero || gone) return; var m = State == Mode.Open ? current : restArt ? Module.Get<MusicModule>() : null; var key = m?.SceneKey;
         if (key == null) { if (sceneKey == null) return; sceneKey = null; Fade(scene, scene.Opacity, 0, 110, () => { if (sceneKey != null) return; scene.Source = null; Shapes(); }); return; }
-        double k = S.OpenScale, w = m.Size.Width * k + (Side ? 0 : 24), h = (m.Size.Height + 54) * k + (Side ? 24 : 0); key += $"|{w}x{h}|{S.Edge}|{Theme.Now.id}"; if (key == sceneKey) return; bool was = sceneKey != null; sceneKey = key;
+        double k = S.OpenScale, w = m.Shown.Width * k + (Side ? 0 : 24), h = (m.Shown.Height + 54) * k + (Side ? 24 : 0); key += $"|{w}x{h}|{S.Edge}|{Theme.Now.id}"; if (key == sceneKey) return; bool was = sceneKey != null; sceneKey = key;
         scene.Width = w; scene.Height = h; scene.HorizontalAlignment = S.Edge switch { "gauche" => HorizontalAlignment.Left, "droite" => HorizontalAlignment.Right, _ => HorizontalAlignment.Center }; scene.VerticalAlignment = Side ? VerticalAlignment.Center : VerticalAlignment.Top;
         ImageSource i = null; Log.Try(() => i = m.Scene(w, h, Mon.Dpi), "Décor"); scene.Source = i; if (!was) Fade(scene, 0, 1, 180); Shapes();
     }
@@ -233,7 +233,7 @@ public class IslandWindow : Window
     void BuildTabs()
     {
         bool mine = S.RestTab == Tab; only.Visibility = current.HasSmall ? Visibility.Visible : Visibility.Collapsed; only.Content = Ui.Icon("\uE73F", 12, mine ? "Accent" : "Fg"); only.ToolTip = T(mine ? "En petit, seul cet onglet s'affiche. Clique pour revenir à l'automatique." : "En petit, n'afficher que cet onglet");
-        tabBar.Children.Clear(); var l = Module.Visible().ToList(); double box = Math.Min(34, (current.Size.Width - 158) / Math.Max(1, l.Count));
+        tabBar.Children.Clear(); var l = Module.Visible().ToList(); double box = Math.Min(34, (current.Shown.Width - 158) / Math.Max(1, l.Count));
         foreach (var m in l)
         {
             var mm = m; bool on = m.Id == Tab; var b = Ui.IconBtn(m.Icon, () => Open(mm.Id), T(m.Title), 14, false, box); b.Height = 30; b.MouseRightButtonUp += (_, e) => { e.Handled = true; TabMenu(b, mm); }; b.Opacity = on ? 1 : .55;

@@ -7,12 +7,13 @@ namespace LegendPixel;
 public class Settings
 {
     // Général
-    public string Lang { get; set; } = "fr";
+    public string Lang { get; set; } = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr" ? "fr" : "en"; // celle de Windows la première fois
     public bool HideFromCapture { get; set; } = false;
     public string ReopenTab { get; set; } = "dernier";      // dernier | musique
     public bool Gpu { get; set; } = false;                  // dessiner avec la carte graphique (plus de RAM)
     public string LastTab { get; set; } = "music";
-    public List<string> HiddenTabs { get; set; } = new();
+    /// <summary>Au départ il n'y a que l'essentiel : musique, presse-papiers, contrôles, widgets et appels. Le « + » de l'île ajoute les autres.</summary>
+    public List<string> HiddenTabs { get; set; } = new() { "shelf", "lights", "keyboard", "launcher", "focus", "reminders", "calendar", "notifications", "auto", "captures", "games", "stream", "web", "deck" };
     public List<string> TabOrder { get; set; } = new();
     // Île
     public string Shape { get; set; } = "notch";            // notch | ile
@@ -20,6 +21,7 @@ public class Settings
     public int Monitor { get; set; } = 0;                   // 0 = écran principal
     public bool EveryDisplay { get; set; } = false;
     public double OpenScale { get; set; } = 1;
+    public bool SameSize { get; set; } = true;              // l'île ouverte garde la même taille sur tous les onglets
     public double Corner { get; set; } = 24;
     public double TopOffset { get; set; } = 8;              // seulement en forme d'île
     public double OpenDelay { get; set; } = 110;
@@ -174,6 +176,7 @@ public class Settings
 
     // ------------------------------------------------------------------ mécanique
     public static Settings Now { get; private set; } = new();
+    public static bool First;                              // tout premier lancement
     public static event Action Changed;
     public static string Dir = Environment.GetEnvironmentVariable("LEGENDPIXEL_DATA") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".legendpixel");
     static string File1 => Path.Combine(Dir, "settings.json");
@@ -182,7 +185,7 @@ public class Settings
 
     public static void Load()
     {
-        Directory.CreateDirectory(Dir);
+        Directory.CreateDirectory(Dir); First = !File.Exists(File1);
         foreach (var f in new[] { File1, File1 + ".bak" })
             try { if (File.Exists(f)) { Now = JsonSerializer.Deserialize<Settings>(File.ReadAllText(f)) ?? new(); Now.Hotkeys.TryAdd("click", "F6"); return; } } catch (Exception e) { Log.Write("Réglages illisibles : " + e.Message); }
     }

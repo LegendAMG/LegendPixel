@@ -158,7 +158,7 @@ public static class Ui
     /// <summary>N'ouvre que de vraies adresses web (jamais un fichier ou une commande).</summary>
     public static void OpenUrl(string url) { if (Uri.TryCreate(url, UriKind.Absolute, out var u) && (u.Scheme == "https" || u.Scheme == "http")) Open(u.AbsoluteUri); }
     public static void CopyText(string s) => Log.Try(() => Clipboard.SetDataObject(s ?? "", true), "Copie");
-    public static string Size(double b) { string[] u = { "o", "Ko", "Mo", "Go", "To" }; int i = 0; while (b >= 1000 && i < 4) { b /= 1024; i++; } return b.ToString(b < 10 && i > 0 ? "0.0" : "0") + " " + u[i]; }
+    public static string Size(double b) { string[] u = Settings.Now.Lang == "fr" ? new[] { "o", "Ko", "Mo", "Go", "To" } : new[] { "B", "KB", "MB", "GB", "TB" }; int i = 0; while (b >= 1000 && i < 4) { b /= 1024; i++; } return b.ToString(b < 10 && i > 0 ? "0.0" : "0") + " " + u[i]; }
     public static string Ago(DateTime d) { var s = DateTime.Now - d; return s.TotalMinutes < 1 ? T("à l'instant") : s.TotalHours < 1 ? $"{(int)s.TotalMinutes} min" : s.TotalDays < 1 ? $"{(int)s.TotalHours} h" : d.ToString("d MMM", L.Culture); }
     public static string Dur(TimeSpan t) => t.TotalHours >= 1 ? $"{(int)t.TotalHours}:{t.Minutes:00}:{t.Seconds:00}" : $"{(int)t.TotalMinutes}:{t.Seconds:00}";
 }

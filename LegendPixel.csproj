@@ -16,7 +16,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RootNamespace>LegendPixel</RootNamespace>
     <AssemblyName>LegendPixel</AssemblyName>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationIcon>Assets\legend.ico</ApplicationIcon>
@@ -29,6 +29,9 @@
     <PublishReadyToRun>true</PublishReadyToRun>
     <NoWarn>$(NoWarn);CA1416;WFO0003;CS4014;CS0649;CS0169;CS0414;NU1701</NoWarn>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Outils\**" />
+  </ItemGroup>
   <ItemGroup>
     <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
     <RuntimeHostConfigurationOption Include="System.GC.RetainVM" Value="false" />
